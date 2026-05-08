@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    />
+  </head>
+  <body>
+    <div class="relative z-10">
+      <header class="border-b border-rule relative z-20">
+        <div class="container-page flex items-baseline gap-[18px] py-[18px]">
+          <a
+            href="/"
+            class="font-display italic font-medium text-[22px] -tracking-[0.01em] fraunces-soft"
+          >
+            gg<span class="text-accent not-italic font-normal">·</span>reciepts
+          </a>
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faded">
+            Vol. I — Group recipes for Google Workspace
+          </span>
+          <nav class="ml-auto flex gap-[22px] font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
+            <a href="/" class="transition-colors duration-150 hover:text-accent">Index</a>
+            <a
+              href="https://support.google.com/a/answer/167097"
+              target="_blank"
+              rel="noopener"
+              class="transition-colors duration-150 hover:text-accent"
+            >
+              Reference ↗
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <slot />
+
+      <footer class="container-page mt-24 border-t border-rule pt-7 pb-7 flex flex-wrap items-baseline gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faded">
+        <span>Set in Fraunces &amp; IBM Plex</span>
+        <span class="text-accent font-display normal-case text-[14px] not-italic">❦</span>
+        <span>Static recipes, no tracking</span>
+        <span class="ml-auto">© MMXXVI</span>
+      </footer>
+    </div>
+  </body>
+</html>

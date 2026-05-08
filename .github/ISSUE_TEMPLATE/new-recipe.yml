@@ -1,0 +1,98 @@
+name: New recipe submission
+description: Suggest a new Google Groups configuration recipe.
+title: "[recipe] "
+labels: ["recipe", "submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a recipe! Fill in as much as you can — anything
+        you skip can be filled in by a maintainer when the recipe is added.
+
+  - type: input
+    id: name
+    attributes:
+      label: Recipe name
+      placeholder: "e.g. Vendor Receipts Forwarder"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Who is this group for?
+      options:
+        - public
+        - internal
+        - dev
+        - external
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence that captures the essence of the recipe.
+      placeholder: "Open community group where anyone in the org can read and post."
+    validations:
+      required: true
+
+  - type: textarea
+    id: whenToUse
+    attributes:
+      label: When to use
+      description: Concrete situations or address types this fits.
+      placeholder: "support@, security@, partners@ — shared mailboxes that need an external reply path."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: joinPolicy
+    attributes:
+      label: Join policy
+      options:
+        - "ask — Ask to join (approval required)"
+        - "open — Anyone in the org can join directly"
+        - "invite — Invite only"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: allowExternal
+    attributes:
+      label: Allow external members?
+      options:
+        - "yes"
+        - "no"
+    validations:
+      required: true
+
+  - type: textarea
+    id: access
+    attributes:
+      label: Access matrix (rough)
+      description: |
+        For each row, list which audiences are allowed. Use the audiences:
+        `owners`, `managers`, `members`, `org`, `external` (manageMembers has no `external`).
+      placeholder: |
+        contactOwners: owners, managers, members, org
+        viewConvos:    owners, managers, members
+        post:          owners, managers, members, external
+        viewMembers:   owners, managers
+        manageMembers: owners, managers
+    validations:
+      required: true
+
+  - type: textarea
+    id: caveat
+    attributes:
+      label: Caveat (optional)
+      description: Any cost, dependency, or "fine print" warning the recipe should ship with.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Extra setup tips, related Admin-console settings, gotchas.

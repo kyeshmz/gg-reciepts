@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cookbook palette */
+  --color-paper: #f4ede0;
+  --color-paper-deep: #ebe2cf;
+  --color-paper-rim: #d8cdb2;
+  --color-ink: #1c1611;
+  --color-ink-soft: #4a3f30;
+  --color-ink-faded: #8a7a62;
+  --color-accent: #b04a2f;
+  --color-accent-soft: #e8c9ba;
+  --color-olive: #5d6b3a;
+  --color-indigo: #2c4a6b;
+
+  --color-rule: rgba(28, 22, 17, 0.18);
+  --color-rule-strong: rgba(28, 22, 17, 0.42);
+
+  /* Typography */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ----- Variable-font feature utilities ----- */
+@utility fraunces-soft {
+  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 24;
+}
+@utility fraunces-wonk {
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 24;
+}
+@utility fraunces-display {
+  font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 144;
+}
+@utility fraunces-display-wonk {
+  font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+}
+@utility fraunces-soft-mid {
+  font-variation-settings: "SOFT" 40, "WONK" 0, "opsz" 60;
+}
+
+/* ----- Base layer ----- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-ink);
+    background:
+      radial-gradient(1100px 600px at 18% -10%, #faf3e2 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, #ecdfc4 0%, transparent 55%),
+      var(--color-paper);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.11   0 0 0 0 0.09   0 0 0 0 0.06   0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ----- Re-usable composite classes ----- */
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-ink-faded;
+  }
+  .container-page {
+    @apply max-w-[1180px] mx-auto px-8;
+  }
+}

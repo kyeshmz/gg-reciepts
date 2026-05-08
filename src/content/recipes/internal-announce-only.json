@@ -1,0 +1,16 @@
+{
+  "name": "Internal Announce-Only",
+  "category": "internal",
+  "summary": "Org-wide broadcast list. Only owners and managers post; everyone in the org can read.",
+  "whenToUse": "Company all-hands, leadership announcements, HR notices, security advisories.",
+  "access": {
+    "contactOwners": { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "viewConvos":    { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "post":          { "owners": true, "managers": true, "members": false, "org": false, "external": false },
+    "viewMembers":   { "owners": true, "managers": true, "members": false, "org": false, "external": false },
+    "manageMembers": { "owners": true, "managers": true, "members": false, "org": false }
+  },
+  "joinPolicy": "invite",
+  "allowExternal": false,
+  "notes": "Membership is auto-managed via directory sync; manual invites are the exception."
+}

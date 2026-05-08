@@ -1,0 +1,15 @@
+# Hashed Astro build assets — fingerprinted, immutable.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static assets in /public — long cache, but mutable name allowed.
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+# All HTML — short cache, must-revalidate so deploys roll out fast.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: interest-cohort=()

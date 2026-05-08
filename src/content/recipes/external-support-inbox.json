@@ -1,0 +1,16 @@
+{
+  "name": "External Support Inbox",
+  "category": "external",
+  "summary": "Customer-facing inbox. External users can post and contact owners; internal members triage privately.",
+  "whenToUse": "support@, security@, partners@, hello@ shared mailboxes that need an external reply path.",
+  "access": {
+    "contactOwners": { "owners": true, "managers": true, "members": true, "org": true, "external": true  },
+    "viewConvos":    { "owners": true, "managers": true, "members": true, "org": false, "external": false },
+    "post":          { "owners": true, "managers": true, "members": true, "org": false, "external": true  },
+    "viewMembers":   { "owners": true, "managers": true, "members": false, "org": false, "external": false },
+    "manageMembers": { "owners": true, "managers": false, "members": false, "org": false }
+  },
+  "joinPolicy": "invite",
+  "allowExternal": true,
+  "notes": "Treat the group address as a shared identity, not a personal one. Configure auto-replies in Admin console."
+}

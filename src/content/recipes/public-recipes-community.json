@@ -1,0 +1,16 @@
+{
+  "name": "Public Recipes Community",
+  "category": "public",
+  "summary": "Open community group where anyone in the org can read, post, and invite friends. Modeled after a casual recipe-swap list.",
+  "whenToUse": "Cross-team interest groups, social channels (cooking, running, pets), book clubs.",
+  "access": {
+    "contactOwners": { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "viewConvos":    { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "post":          { "owners": true, "managers": true, "members": true, "org": true, "external": true  },
+    "viewMembers":   { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "manageMembers": { "owners": true, "managers": true, "members": false, "org": false }
+  },
+  "joinPolicy": "open",
+  "allowExternal": false,
+  "notes": "Members can invite via the group link; external posting allowed so vendors/partners can reply to threads."
+}

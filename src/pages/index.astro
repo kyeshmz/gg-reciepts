@@ -1,0 +1,172 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import RecipeExplorer, { type Recipe } from "../components/RecipeExplorer";
+import { REPO_URL, newRecipePrUrl, newRecipeIssueUrl } from "../config";
+
+const FEATURED_ID = "public-recipes-community";
+
+const all = await getCollection("recipes");
+
+// Featured first, then alphabetical by name.
+const ordered = [
+  ...all.filter((r) => r.id === FEATURED_ID),
+  ...all
+    .filter((r) => r.id !== FEATURED_ID)
+    .sort((a, b) => a.data.name.localeCompare(b.data.name)),
+];
+
+const recipes: Recipe[] = ordered.map((r) => ({ id: r.id, ...r.data }));
+const initialId = recipes[0]?.id ?? "";
+const pad = (n: number) => n.toString().padStart(2, "0");
+---
+<Base title="gg·reciepts — Google Groups recipes">
+  <main class="container-page">
+    <!-- HERO -->
+    <section class="py-14 lg:py-20">
+      <div class="flex items-center gap-2.5 mb-7 eyebrow">
+        <span class="inline-block w-7 h-px bg-accent"></span>
+        Vol. I · {pad(recipes.length)} recipes for Google Workspace
+      </div>
+
+      <h1 class="font-display font-light text-[clamp(56px,9vw,128px)] leading-[0.92] -tracking-[0.025em] m-0 mb-7 fraunces-display max-w-[16ch]">
+        <span class="block text-ink">Group settings,</span>
+        <span class="block text-accent ml-[0.5em]">
+          <em class="italic font-light fraunces-display-wonk">plated</em>.
+        </span>
+      </h1>
+
+      <p class="font-display font-light text-[22px] leading-[1.45] text-ink-soft max-w-[52ch] m-0 fraunces-soft-mid">
+        A small cookbook of access-control recipes for Google Groups —
+        opinionated presets for the lists you actually run, from{" "}
+        <span class="text-ink [background:linear-gradient(180deg,transparent_62%,var(--color-accent-soft)_62%)] px-0.5">
+          company-wide announcements
+        </span>{" "}
+        to{" "}
+        <span class="text-ink [background:linear-gradient(180deg,transparent_62%,var(--color-accent-soft)_62%)] px-0.5">
+          customer-facing inboxes
+        </span>
+        . Pick one from the menu — the matrix and its caveats unfold below.
+      </p>
+    </section>
+
+    <!-- RULE -->
+    <div class="my-6 flex items-center gap-3.5">
+      <hr class="flex-1 h-px bg-rule border-0" />
+      <span class="font-display italic text-accent text-[18px] leading-none">❦</span>
+      <hr class="flex-1 h-px bg-rule border-0" />
+    </div>
+
+    <!-- THE MENU -->
+    <section>
+      <header class="grid gap-12 items-end mb-7 md:[grid-template-columns:1.6fr_1fr]">
+        <div>
+          <div class="eyebrow">The menu</div>
+          <h2 class="font-display font-light text-[clamp(32px,4vw,52px)] leading-none -tracking-[0.02em] mt-3 mb-0 fraunces-display">
+            Choose a recipe
+          </h2>
+        </div>
+        <p class="text-[14px] leading-[1.6] text-ink-soft m-0 pb-1.5 border-t border-rule pt-3.5 max-w-[44ch]">
+          Click any card to swap it into the spotlight below — full access matrix, join policy,
+          and any fine-print caveats. No new pages.
+        </p>
+      </header>
+
+      <RecipeExplorer client:load recipes={recipes} initialId={initialId} />
+    </section>
+
+    <!-- CONTRIBUTE -->
+    <section class="pt-24">
+      <div class="grid gap-12 md:[grid-template-columns:1fr_2.4fr]">
+        <div class="eyebrow mt-2">Submit your own</div>
+        <div>
+          <h2 class="font-display font-light text-[clamp(36px,4.5vw,60px)] leading-[0.96] -tracking-[0.02em] m-0 mb-5 fraunces-display">
+            Got a recipe?
+          </h2>
+          <p class="font-display font-light text-[19px] leading-[1.55] text-ink m-0 mb-7 max-w-[58ch] fraunces-soft-mid">
+            Recipes live as JSON files in <code class="font-mono text-[14.5px] bg-paper-deep px-2 py-0.5 rounded-sm text-ink">src/content/recipes/</code>.
+            Two ways to add one — pick whichever fits how you like to write things down.
+          </p>
+
+          <div class="grid gap-5 sm:grid-cols-2 max-w-[640px]">
+            <a
+              href={newRecipePrUrl()}
+              target="_blank"
+              rel="noopener"
+              class="group relative block p-5 pr-6 bg-accent text-paper border border-accent transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_28px_-20px_rgba(176,74,47,0.7)]"
+            >
+              <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/70 mb-2">
+                Path A · for the JSON-fluent
+              </div>
+              <div class="font-display text-[22px] leading-[1.1] mb-1.5 fraunces-soft-mid">
+                Open a pull request
+              </div>
+              <p class="text-[13.5px] leading-[1.5] text-paper/85 m-0 mb-4">
+                Opens GitHub with a recipe template prefilled in the editor —
+                fork, edit the matrix, commit, PR.
+              </p>
+              <span class="font-display italic text-[15px] inline-flex items-center gap-2 fraunces-soft">
+                Start a draft
+                <span class="not-italic transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
+              </span>
+            </a>
+
+            <a
+              href={newRecipeIssueUrl()}
+              target="_blank"
+              rel="noopener"
+              class="group relative block p-5 pr-6 bg-paper text-ink border border-ink/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_18px_28px_-22px_rgba(28,22,17,0.35)]"
+            >
+              <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faded mb-2">
+                Path B · for the prose-fluent
+              </div>
+              <div class="font-display text-[22px] leading-[1.1] mb-1.5 fraunces-soft-mid">
+                Open an issue
+              </div>
+              <p class="text-[13.5px] leading-[1.5] text-ink-soft m-0 mb-4">
+                Describe the recipe in a structured form — name, audience,
+                access — a maintainer translates it into JSON.
+              </p>
+              <span class="font-display italic text-[15px] inline-flex items-center gap-2 text-accent fraunces-soft">
+                File a request
+                <span class="not-italic transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
+              </span>
+            </a>
+          </div>
+
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faded mt-7">
+            Source · <a href={REPO_URL} target="_blank" rel="noopener" class="text-accent hover:underline">{REPO_URL.replace(/^https?:\/\//, "")}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULE -->
+    <div class="mt-16 mb-2 flex items-center gap-3.5">
+      <hr class="flex-1 h-px bg-rule border-0" />
+      <span class="font-display italic text-accent text-[18px] leading-none">❦</span>
+      <hr class="flex-1 h-px bg-rule border-0" />
+    </div>
+
+    <!-- EDITORIAL CLOSER -->
+    <section class="pt-12">
+      <div class="grid gap-12 md:[grid-template-columns:1fr_2.4fr]">
+        <div class="eyebrow mt-2">A note from the kitchen</div>
+        <div>
+          <p class="font-display font-light text-[19px] leading-[1.55] text-ink m-0 mb-[18px] max-w-[60ch] fraunces-soft-mid">
+            <span class="font-display float-left text-[78px] leading-[0.85] mt-1.5 mr-3 text-accent font-normal fraunces-display-wonk">G</span>
+            oogle Groups has more knobs than settings panels usually deserve. The matrix in the spotlight
+            mirrors what you'd see in the Admin console exactly — five rows of access settings, five
+            audiences along the top, plus join policy and external-membership toggles. Treat these
+            recipes as starting points: copy a configuration, then taste and adjust.
+          </p>
+          <p class="font-display font-light text-[19px] leading-[1.55] text-ink m-0 max-w-[60ch] fraunces-soft-mid">
+            New recipes can be added by dropping a JSON file into{" "}
+            <code class="font-mono text-[14px] bg-paper-deep px-2 py-0.5 rounded-sm text-ink">src/content/recipes/</code>.
+            Schema is validated at build time; everything renders statically.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

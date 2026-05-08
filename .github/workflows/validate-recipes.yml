@@ -1,0 +1,80 @@
+name: Validate recipes
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  enforce-json-on-recipe-prs:
+    name: Enforce JSON file on recipe PRs
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check that PRs labeled "recipe" include a JSON file
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          # A PR is treated as a recipe submission if any of:
+          #   - title starts with "[recipe]"
+          #   - it carries a "recipe" label
+          #   - it touches anything under src/content/recipes/
+          touched_recipes="$(git diff --name-only "$BASE_SHA".."$HEAD_SHA" -- 'src/content/recipes/' || true)"
+          is_recipe_pr="false"
+          if [[ "$PR_TITLE" == \[recipe\]* ]]; then is_recipe_pr="true"; fi
+          if echo "$PR_LABELS" | grep -q '"recipe"'; then is_recipe_pr="true"; fi
+          if [[ -n "$touched_recipes" ]]; then is_recipe_pr="true"; fi
+
+          if [[ "$is_recipe_pr" != "true" ]]; then
+            echo "Not a recipe PR — skipping JSON enforcement."
+            exit 0
+          fi
+
+          # If it IS a recipe PR, require a JSON file under src/content/recipes/
+          # to be added or modified.
+          json_changes="$(git diff --name-only --diff-filter=AM "$BASE_SHA".."$HEAD_SHA" -- 'src/content/recipes/*.json' || true)"
+          if [[ -z "$json_changes" ]]; then
+            echo "::error::This PR is tagged as a recipe submission but does not add or modify a JSON file under src/content/recipes/. Recipe submissions MUST include a JSON file."
+            exit 1
+          fi
+
+          echo "Recipe JSON files in this PR:"
+          echo "$json_changes"
+
+  validate-schema:
+    name: Validate recipe schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate content collections (Zod schema)
+        # `astro sync` loads every content collection and runs the Zod schema
+        # against each entry. Any recipe JSON that fails validation will fail
+        # this step.
+        run: pnpm astro sync
+
+      - name: Build (full type-check + page generation)
+        run: pnpm build

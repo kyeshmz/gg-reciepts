@@ -1,0 +1,16 @@
+{
+  "name": "Billing Inbox Forwarder",
+  "category": "external",
+  "summary": "A receipts@ / billing@ address on your domain that quietly fans vendor invoices, credit-card statements, and SaaS receipts out to bookkeeping (Mercury, Brex, Ramp, etc.) — no personal mailbox, no Workspace seat per address.",
+  "whenToUse": "billing@, receipts@, invoices@, accounting@, ap@ — shared inboxes that need to accept email from anywhere (vendors, card issuers, Stripe, AWS, hotel folios, SaaS subscriptions) and forward it on to a finance system or an expense-tracker.",
+  "access": {
+    "contactOwners": { "owners": true, "managers": true, "members": true, "org": true,  "external": false },
+    "viewConvos":    { "owners": true, "managers": true, "members": true, "org": false, "external": false },
+    "post":          { "owners": true, "managers": true, "members": true, "org": true,  "external": true  },
+    "viewMembers":   { "owners": true, "managers": true, "members": false, "org": false, "external": false },
+    "manageMembers": { "owners": true, "managers": false, "members": false, "org": false }
+  },
+  "joinPolicy": "invite",
+  "allowExternal": true,
+  "caveat": "This recipe still requires a paid Google Workspace seat — every Google Group has to be owned by a real Workspace user, so you can't run a billing@ address as a Group without at least one mailbox you're paying for (≈ $6–12 / month). If you don't already have Workspace for other reasons, a domain-level forwarder (Cloudflare Email Routing, ImprovMX, Forward Email, or your registrar's built-in forwarding) does the same fan-out for free and skips Google entirely."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Dev Team Collaboration",
+  "category": "dev",
+  "summary": "Engineering team working group. Members talk freely; the rest of the org can lurk and contact owners.",
+  "whenToUse": "Service teams, platform working groups, on-call rotations, internal RFC discussion.",
+  "access": {
+    "contactOwners": { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "viewConvos":    { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "post":          { "owners": true, "managers": true, "members": true, "org": false, "external": false },
+    "viewMembers":   { "owners": true, "managers": true, "members": true, "org": true, "external": false },
+    "manageMembers": { "owners": true, "managers": true, "members": false, "org": false }
+  },
+  "joinPolicy": "ask",
+  "allowExternal": false,
+  "notes": "Pair this group with a CODEOWNERS entry so PR review traffic flows here automatically."
+}
